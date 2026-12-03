@@ -2,7 +2,7 @@
 
 GLS Hungary / MyGLS fulfillment provider plugin for [Medusa v2](https://docs.medusajs.com/).
 
-Supports home delivery and ParcelShop / locker delivery. Labels are created on-demand from the Medusa admin — there is no auto-create on fulfillment event (the gate defaults to `false`).
+Supports home delivery and ParcelShop / locker delivery. Creating a fulfillment does not create a GLS label; staff request labels from the Medusa admin.
 
 ---
 
@@ -22,31 +22,42 @@ Supports home delivery and ParcelShop / locker delivery. Labels are created on-d
 
 ## Installation
 
+The `medusa-mygls` package is not published to the public npm registry. Build it from this repository and install the generated tarball.
+Use Node.js 22 for the build.
+
 ```bash
-npm install medusa-mygls
-# or
-pnpm add medusa-mygls
+# Outside your Medusa project
+git clone https://github.com/opencue/medusa-mygls.git
+cd medusa-mygls
+npm install
+npm run build
+npm pack --ignore-scripts
+
+# In your Medusa backend; copy the tarball to vendor/ first
+npm install ./vendor/medusa-mygls-1.0.0.tgz
 ```
+
+If the version changes, use the filename printed by `npm pack`. Make the tarball available under `vendor/` before your CI installs dependencies, or publish the package to your own registry instead.
 
 ---
 
 ## Setup
 
-### 1. Register the fulfillment provider
+### 1. Register the plugin and fulfillment provider
 
 In `medusa-config.ts`:
 
 ```ts
-import { Modules } from "@medusajs/framework/utils"
-import GlsFulfillmentProvider from "medusa-mygls/providers/gls-fulfillment"
+import { defineConfig } from "@medusajs/framework/utils"
 
-const modules: ModulesConfig = {
-  [Modules.FULFILLMENT]: {
-    resolve: "@medusajs/fulfillment",
+export default defineConfig({
+  plugins: ["medusa-mygls"],
+  modules: [{
+    resolve: "@medusajs/medusa/fulfillment",
     options: {
       providers: [
         {
-          resolve: GlsFulfillmentProvider,
+          resolve: "medusa-mygls/providers/gls-fulfillment",
           id: "gls",
           options: {
             // Pricing strategy — see "Pricing" below.
@@ -59,9 +70,13 @@ const modules: ModulesConfig = {
         },
       ],
     },
-  },
-}
+  }],
+})
 ```
+
+Merge these entries into your existing config. The `plugins` entry registers
+the admin routes, page, and widget; the fulfillment provider supplies the
+shipping options.
 
 ### 2. Set environment variables
 
@@ -318,17 +333,15 @@ MIT © opencue contributors
 
 ### Telepítés
 
-```bash
-npm install medusa-mygls
-```
+Kövesse a [forrásból telepítés lépéseit](#installation), majd a létrehozott `.tgz` fájlt telepítse a Medusa backendbe.
 
 ### Konfiguráció (`medusa-config.ts`)
 
-```ts
-import GlsFulfillmentProvider from "medusa-mygls/providers/gls-fulfillment"
+A `plugins` listához adja hozzá a `"medusa-mygls"` bejegyzést az admin felület és API-végpontok betöltéséhez, majd regisztrálja a szállítási szolgáltatót:
 
+```ts
 {
-  resolve: GlsFulfillmentProvider,
+  resolve: "medusa-mygls/providers/gls-fulfillment",
   id: "gls",
   options: {
     pricing: "flat_rate",

@@ -19,23 +19,19 @@
   "license": "MIT",
   "type": "module",
   "exports": {
-    ".": {
-      "require": "./dist/index.js",
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
-    },
-    "./providers/gls-fulfillment": {
-      "require": "./dist/providers/gls-fulfillment/index.js",
-      "import": "./dist/providers/gls-fulfillment/index.js",
-      "types": "./dist/providers/gls-fulfillment/index.d.ts"
+    "./package.json": "./package.json",
+    ".": "./.medusa/server/src/index.js",
+    "./providers/gls-fulfillment": "./.medusa/server/src/providers/gls-fulfillment/index.js",
+    "./admin": {
+      "import": "./.medusa/server/src/admin/index.js",
+      "require": "./.medusa/server/src/admin/index.cjs"
     }
   },
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./.medusa/server/src/index.js",
+  "types": "./.medusa/server/src/index.d.ts",
   "files": [
-    "dist",
-    "!dist/**/*.test.*",
-    "!dist/**/*.spec.*"
+    ".medusa/server/src",
+    "!.medusa/server/src/__tests__"
   ],
   "scripts": {
     "build": "medusa plugin:build",

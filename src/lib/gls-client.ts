@@ -894,8 +894,9 @@ const resolveParcelDimensions = (
     const items = Array.isArray(ord.items) ? ord.items : []
     let maxValue: number | undefined
     for (const item of items) {
-      const rec = item as Record<string, unknown>
-      const variant = rec.variant as Record<string, unknown> | null
+      const { variant } = item as typeof item & {
+        variant?: Record<string, unknown> | null
+      }
       const val = parsePositiveNumber(variant?.[key])
       if (!val) continue
       if (!maxValue || val > maxValue) maxValue = val
