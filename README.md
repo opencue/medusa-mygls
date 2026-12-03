@@ -421,7 +421,7 @@ Minden teszt szintetikus adatokat használ — nincs hálózati hívás, nincs s
 
 ## Star History
 
-<a href="https://github.com/opencue/medusa-mygls/stargazers">
+<a href="https://www.star-history.com/?repos=opencue%2Fmedusa-mygls&amp;type=date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=opencue/medusa-mygls&amp;type=Date&amp;theme=dark">
     <img alt="GitHub Star History for opencue/medusa-mygls" src="https://api.star-history.com/svg?repos=opencue/medusa-mygls&amp;type=Date">
