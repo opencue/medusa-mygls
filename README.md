@@ -418,3 +418,12 @@ npm test
 ```
 
 Minden teszt szintetikus adatokat használ — nincs hálózati hívás, nincs szükség éles hitelesítő adatokra.
+
+## Star History
+
+<a href="https://github.com/opencue/medusa-mygls/stargazers">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=opencue/medusa-mygls&amp;type=Date&amp;theme=dark">
+    <img alt="GitHub Star History for opencue/medusa-mygls" src="https://api.star-history.com/svg?repos=opencue/medusa-mygls&amp;type=Date">
+  </picture>
+</a>
