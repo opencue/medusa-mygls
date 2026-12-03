@@ -33,11 +33,11 @@ npm install
 npm run build
 npm pack --ignore-scripts
 
-# In your Medusa backend
-npm install /path/to/medusa-mygls/medusa-mygls-1.0.0.tgz
+# In your Medusa backend; copy the tarball to vendor/ first
+npm install ./vendor/medusa-mygls-1.0.0.tgz
 ```
 
-If the version changes, use the filename printed by `npm pack`. Keep the tarball available to your deployment or publish it to your own registry for CI.
+If the version changes, use the filename printed by `npm pack`. Make the tarball available under `vendor/` before your CI installs dependencies, or publish the package to your own registry instead.
 
 ---
 
@@ -336,6 +336,8 @@ MIT © opencue contributors
 Kövesse a [forrásból telepítés lépéseit](#installation), majd a létrehozott `.tgz` fájlt telepítse a Medusa backendbe.
 
 ### Konfiguráció (`medusa-config.ts`)
+
+A `plugins` listához adja hozzá a `"medusa-mygls"` bejegyzést az admin felület és API-végpontok betöltéséhez, majd regisztrálja a szállítási szolgáltatót:
 
 ```ts
 {
